@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workflow Engineering - Interactive Syllabus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+        window.__mermaid = mermaid;
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: "base",
+            securityLevel: "loose",
+            themeVariables: {
+                primaryColor: "#ffcf5c",
+                primaryTextColor: "#111111",
+                primaryBorderColor: "#111111",
+                lineColor: "#111111",
+                secondaryColor: "#f7f2e8",
+                tertiaryColor: "#f1f6ea",
+                fontFamily: "Space Grotesk"
+            }
+        });
+    </script>
+    <script type="module" src="app.js"></script>
+</head>
+
+<body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Learning System</p>
+            <h1>Workflow Engineering Interactive Syllabus</h1>
+        </div>
+        <div class="topbar-stats">
+            <div class="stat-card">
+                <span>Modules completed</span>
+                <strong id="completedModules">0/6</strong>
+            </div>
+            <div class="stat-card">
+                <span>Average quiz score</span>
+                <strong id="averageScore">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar card">
+            <h2>Course Map</h2>
+            <p class="muted">6-week guided path + final assessment</p>
+            <nav id="moduleNav" class="module-nav"></nav>
+            <div class="progress-wrap">
+                <label for="overallProgress">Overall Progress</label>
+                <progress id="overallProgress" max="100" value="0"></progress>
+                <p id="progressText">0%</p>
+            </div>
+        </aside>
+
+        <section class="content">
+            <article class="card module-card" id="modulePanel"></article>
+
+            <article class="card quiz-card" id="quizPanel">
+                <h2>Quiz</h2>
+                <p class="muted">Select a module and click Start Quiz.</p>
+            </article>
+
+            <article class="card diagrams-card">
+                <h2>Architecture Diagrams</h2>
+                <p class="muted">Mermaid diagrams update based on selected module.</p>
+                <div class="diagram-toolbar">
+                    <button id="zoomOutBtn" class="action" type="button">-</button>
+                    <button id="zoomInBtn" class="action" type="button">+</button>
+                    <button id="zoomResetBtn" class="action" type="button">Reset</button>
+                    <span id="zoomLabel" class="zoom-label">100%</span>
+                        <span class="zoom-hint">Drag to pan, wheel to zoom</span>
+                </div>
+                <div id="diagramHost" class="diagram-host"></div>
+            </article>
+
+            <article class="card projects-card">
+                <h2>Portfolio Projects</h2>
+                <p class="muted">Interview-level projects with concrete outcomes.</p>
+                <div id="projectGrid" class="project-grid"></div>
+                <div id="projectDetails" class="project-details"></div>
+            </article>
+        </section>
+    </main>
+
+    <template id="quizQuestionTemplate">
+        <div class="quiz-question">
+            <h4></h4>
+            <div class="options"></div>
+        </div>
+    </template>
+
+    <footer class="site-footer">
+        <p>This website content was generated with GPT.</p>
+    </footer>
+</body>
+
+</html>

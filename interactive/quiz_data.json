@@ -1,0 +1,290 @@
+{
+    "M1": {
+        "title": "Module 1 - Thinking in Systems",
+        "questions": [
+            {
+                "q": "What does determinism mean in a workflow?",
+                "options": [
+                    "Same input can produce random outputs",
+                    "Same input should produce same output",
+                    "Workflow always needs human approval",
+                    "Workflow uses only cron triggers"
+                ],
+                "answer": 2,
+                "explain": "Determinism means predictable behavior: same input, same output."
+            },
+            {
+                "q": "Idempotency protects you from:",
+                "options": [
+                    "Long variable names",
+                    "Duplicate event processing",
+                    "UI rendering issues",
+                    "Missing comments"
+                ],
+                "answer": 2,
+                "explain": "Idempotency avoids applying side effects multiple times for the same event."
+            },
+            {
+                "q": "State-based design is better than step-only design because:",
+                "options": [
+                    "It looks better in diagrams",
+                    "It avoids all API failures",
+                    "It defines controlled lifecycle transitions",
+                    "It removes the need for logs"
+                ],
+                "answer": 3,
+                "explain": "State machines control what transitions are allowed and what is invalid."
+            }
+        ]
+    },
+    "M2": {
+        "title": "Module 2 - Control and Anti-Chaos",
+        "questions": [
+            {
+                "q": "A race condition appears when:",
+                "options": [
+                    "Two runs execute in parallel and both pass unsafe checks",
+                    "A workflow has too many comments",
+                    "A webhook is disabled",
+                    "A dashboard is missing colors"
+                ],
+                "answer": 1,
+                "explain": "Parallel runs can both decide to process unless protected by locking/constraints."
+            },
+            {
+                "q": "Best protection against duplicate triggers is:",
+                "options": [
+                    "Hope the provider sends events once",
+                    "Use random delays",
+                    "Idempotency key + persistent dedupe check",
+                    "Only manual execution"
+                ],
+                "answer": 3,
+                "explain": "Robust systems assume duplicates and enforce safe processing."
+            },
+            {
+                "q": "Why is 'if exists' alone often unsafe?",
+                "options": [
+                    "Because storage is expensive",
+                    "Because parallel runs can pass check before write",
+                    "Because APIs never fail",
+                    "Because cron jobs are slower"
+                ],
+                "answer": 2,
+                "explain": "Without atomic guarantees, two runs may both process."
+            }
+        ]
+    },
+    "M3": {
+        "title": "Module 3 - State Machines",
+        "questions": [
+            {
+                "q": "A state machine is:",
+                "options": [
+                    "A random set of API calls",
+                    "A set of states and allowed transitions",
+                    "A dashboard-only concept",
+                    "A polling strategy"
+                ],
+                "answer": 2,
+                "explain": "State machines formalize lifecycle and transition rules."
+            },
+            {
+                "q": "Which transition is usually invalid in lead lifecycle?",
+                "options": [
+                    "NEW -> VALIDATED",
+                    "VALIDATED -> CONTACTED",
+                    "NEW -> WON (without intermediate states)",
+                    "CONTACTED -> LOST"
+                ],
+                "answer": 3,
+                "explain": "Skipping required states breaks business rules and traceability."
+            },
+            {
+                "q": "State should be stored in:",
+                "options": [
+                    "A persistent source of truth",
+                    "Temporary memory only",
+                    "A screenshot",
+                    "Email subject"
+                ],
+                "answer": 1,
+                "explain": "Persistent state is required for reliable cross-run logic."
+            }
+        ]
+    },
+    "M4": {
+        "title": "Module 4 - API and Failure Handling",
+        "questions": [
+            {
+                "q": "Why avoid infinite retries?",
+                "options": [
+                    "Because retries are never useful",
+                    "Because infinite retries can create loops and cost spikes",
+                    "Because APIs cannot recover",
+                    "Because webhooks are always stable"
+                ],
+                "answer": 2,
+                "explain": "Retries need limits and a failure exit path."
+            },
+            {
+                "q": "Exponential backoff means:",
+                "options": [
+                    "Retry faster each time",
+                    "Retry only once",
+                    "Increase wait time between retries",
+                    "Disable alerts"
+                ],
+                "answer": 3,
+                "explain": "Typical pattern: 1s, 2s, 4s, etc."
+            },
+            {
+                "q": "After max retries fail, you should:",
+                "options": [
+                    "Ignore the failure",
+                    "Retry forever",
+                    "Alert and route to recovery path",
+                    "Delete logs"
+                ],
+                "answer": 3,
+                "explain": "A controlled failure path is mandatory for operations."
+            }
+        ]
+    },
+    "M5": {
+        "title": "Module 5 - Observability and Ops",
+        "questions": [
+            {
+                "q": "Minimum useful logs include:",
+                "options": [
+                    "Only success messages",
+                    "Input, output, error reason, timestamp",
+                    "Only timestamps",
+                    "Only API URL"
+                ],
+                "answer": 2,
+                "explain": "Logs must support root-cause analysis and traceability."
+            },
+            {
+                "q": "Observability helps you:",
+                "options": [
+                    "Avoid writing tests",
+                    "Understand system behavior and debug failures",
+                    "Remove retries",
+                    "Replace architecture"
+                ],
+                "answer": 2,
+                "explain": "If you cannot see behavior, you cannot control operations."
+            },
+            {
+                "q": "Alerting is important because:",
+                "options": [
+                    "It detects issues quickly and supports response",
+                    "It makes workflows shorter",
+                    "It replaces logs",
+                    "It prevents all failures"
+                ],
+                "answer": 1,
+                "explain": "Alerting reduces time-to-detection and incident impact."
+            }
+        ]
+    },
+    "M6": {
+        "title": "Module 6 - Architecture",
+        "questions": [
+            {
+                "q": "When should you split a large workflow?",
+                "options": [
+                    "Never",
+                    "When responsibilities are mixed and maintainability drops",
+                    "Only for visual style",
+                    "Only when API fails"
+                ],
+                "answer": 2,
+                "explain": "Splitting by responsibility improves maintainability and testing."
+            },
+            {
+                "q": "Reusable subflows are useful because:",
+                "options": [
+                    "They duplicate logic everywhere",
+                    "They standardize patterns and reduce repeated errors",
+                    "They remove observability",
+                    "They block idempotency"
+                ],
+                "answer": 2,
+                "explain": "Reusable patterns increase consistency across workflows."
+            },
+            {
+                "q": "Separation of concerns means:",
+                "options": [
+                    "Each workflow does one clear responsibility",
+                    "One workflow does everything",
+                    "No shared standards",
+                    "No state management"
+                ],
+                "answer": 1,
+                "explain": "Single-purpose workflows are easier to reason about and operate."
+            }
+        ]
+    },
+    "FINAL": {
+        "title": "Final Assessment",
+        "questions": [
+            {
+                "q": "What must never be missing in production workflows?",
+                "options": [
+                    "Pretty node colors",
+                    "Idempotency, error handling, observability",
+                    "Polling every minute",
+                    "Manual-only approvals"
+                ],
+                "answer": 2,
+                "explain": "These controls are foundational for safe automation."
+            },
+            {
+                "q": "Best pattern for duplicate events is:",
+                "options": [
+                    "Trust event provider",
+                    "Idempotency key + atomic persistence",
+                    "Random delays",
+                    "Skip validation"
+                ],
+                "answer": 2,
+                "explain": "Robust duplicate protection requires deterministic checks and storage."
+            },
+            {
+                "q": "A senior workflow engineer is distinguished mostly by:",
+                "options": [
+                    "Number of nodes used",
+                    "Ability to prevent failures before they happen",
+                    "Using only one tool",
+                    "Avoiding architecture documentation"
+                ],
+                "answer": 2,
+                "explain": "Senior design is proactive and operations-aware, not only implementation speed."
+            },
+            {
+                "q": "If external API fails intermittently, the right response is:",
+                "options": [
+                    "Stop immediately with no logging",
+                    "Retry with backoff, cap retries, then alert/fallback",
+                    "Retry forever",
+                    "Ignore failed events"
+                ],
+                "answer": 2,
+                "explain": "This balances resilience and operational safety."
+            },
+            {
+                "q": "Why are state transitions important?",
+                "options": [
+                    "They make names longer",
+                    "They enforce business-safe lifecycle rules",
+                    "They remove retries",
+                    "They replace logs"
+                ],
+                "answer": 2,
+                "explain": "Transition rules prevent invalid or unsafe process evolution."
+            }
+        ]
+    }
+}
