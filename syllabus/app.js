@@ -429,12 +429,12 @@ function renderFinalQuiz() {
 }
 
 function renderProjectsMenu() {
-        showProjectsCard(true);
-        showDiagramsCard(false);
-        showQuizCard(false);
+    showProjectsCard(true);
+    showDiagramsCard(false);
+    showQuizCard(false);
     renderProjects();
     renderProjectDetails();
-        els.modulePanel.innerHTML = `
+    els.modulePanel.innerHTML = `
         <div class="module-head">
             <div>
                 <p class="eyebrow">Portfolio Track</p>
@@ -447,18 +447,18 @@ function renderProjectsMenu() {
 }
 
 function showProjectsCard(visible) {
-        if (!els.projectsCard) return;
-        els.projectsCard.style.display = visible ? "block" : "none";
+    if (!els.projectsCard) return;
+    els.projectsCard.style.display = visible ? "block" : "none";
 }
 
 function showDiagramsCard(visible) {
-        if (!els.diagramsCard) return;
-        els.diagramsCard.style.display = visible ? "block" : "none";
+    if (!els.diagramsCard) return;
+    els.diagramsCard.style.display = visible ? "block" : "none";
 }
 
 function showQuizCard(visible) {
-        if (!els.quizPanel) return;
-        els.quizPanel.style.display = visible ? "block" : "none";
+    if (!els.quizPanel) return;
+    els.quizPanel.style.display = visible ? "block" : "none";
 }
 
 async function renderDiagram(diagramText) {
@@ -501,38 +501,38 @@ async function waitForMermaid(maxAttempts = 30, delayMs = 100) {
 function renderProjects() {
     els.projectGrid.innerHTML = "";
     syllabus.projects.forEach((project, idx) => {
-                const card = document.createElement("button");
-                card.type = "button";
-                card.className = `project-card ${idx === state.selectedProjectIndex ? "active" : ""}`;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `project-card ${idx === state.selectedProjectIndex ? "active" : ""}`;
         card.innerHTML = `
       <small>Project ${idx + 1}</small>
       <h3>${project.name}</h3>
       <p><strong>Focus:</strong> ${project.focus}</p>
       <p><strong>Expected Output:</strong> ${project.output}</p>
     `;
-                card.addEventListener("click", () => {
-                        state.selectedProjectIndex = idx;
-                        renderProjects();
-                        renderProjectDetails();
-                });
+        card.addEventListener("click", () => {
+            state.selectedProjectIndex = idx;
+            renderProjects();
+            renderProjectDetails();
+        });
         els.projectGrid.appendChild(card);
     });
 }
 
 function renderProjectDetails() {
-        if (!els.projectDetails) return;
-        const project = syllabus.projects[state.selectedProjectIndex];
-        if (!project) {
-                els.projectDetails.innerHTML = "";
-                return;
-        }
+    if (!els.projectDetails) return;
+    const project = syllabus.projects[state.selectedProjectIndex];
+    if (!project) {
+        els.projectDetails.innerHTML = "";
+        return;
+    }
 
-        const buildSteps = (project.buildSteps || []).map((step) => `<li>${step}</li>`).join("");
-        const testCases = (project.testCases || []).map((row) => `<li>${row}</li>`).join("");
-        const deliverables = (project.deliverables || []).map((row) => `<li>${row}</li>`).join("");
-        const pitfalls = (project.pitfalls || []).map((row) => `<li>${row}</li>`).join("");
+    const buildSteps = (project.buildSteps || []).map((step) => `<li>${step}</li>`).join("");
+    const testCases = (project.testCases || []).map((row) => `<li>${row}</li>`).join("");
+    const deliverables = (project.deliverables || []).map((row) => `<li>${row}</li>`).join("");
+    const pitfalls = (project.pitfalls || []).map((row) => `<li>${row}</li>`).join("");
 
-        els.projectDetails.innerHTML = `
+    els.projectDetails.innerHTML = `
             <div class="project-details-head">
                 <p class="eyebrow">Selected Build Brief</p>
                 <h3>${project.name}</h3>
